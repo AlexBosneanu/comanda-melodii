@@ -1,0 +1,1913 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comandă un cântec personalizat · Planificări și Proiectări Rapide</title>
+<meta name="description" content="Comandă un cântec personalizat pentru clasă, grupă, copil sau o dedicație specială. Fără plată în avans: asculți un fragment demo înainte să plătești. Fără cookie-uri.">
+<style>
+:root{
+  --navy:#15305b;
+  --navy-dark:#0f2344;
+  --blue:#2d7dd2;
+  --blue-dark:#1f64b0;
+  --yellow:#ffc83d;
+  --yellow-soft:#fff7df;
+  --paper:#f5f8fc;
+  --tile:#e8f0fc;
+  --ink:#1b2435;
+  --soft:#5a6982;
+  --line:#d9e3f1;
+  --white:#ffffff;
+  --green:#15803d;
+  --green-bg:#ecfdf3;
+  --green-line:#bbf7d0;
+  --amber:#92400e;
+  --amber-bg:#fffbeb;
+  --amber-line:#fde68a;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --red-line:#fecaca;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* Header — consistent with alexbosneanu.github.io/resurse/ */
+header.hero{
+  background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 65%,#1c427d 100%);
+  color:var(--white);
+  padding:28px 0 30px;
+}
+.kicker{
+  color:var(--yellow);
+  font-weight:700;
+  letter-spacing:.04em;
+  font-size:12.5px;
+  text-transform:uppercase;
+}
+header.hero h1{
+  margin:6px 0 8px;
+  font-size:clamp(25px,5vw,38px);
+  line-height:1.15;
+}
+.sub{
+  color:#d3e0f5;
+  margin:0;
+  font-size:16.5px;
+  max-width:680px;
+}
+.trust-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+}
+.trust-pills span{
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.18);
+  color:#f2f6ff;
+  border-radius:999px;
+  padding:4px 12px;
+  font-size:13px;
+  font-weight:500;
+}
+.trust-pills span strong{color:var(--yellow)}
+
+/* Demo bar */
+.demo-strip{
+  margin-top:-14px;
+  margin-bottom:18px;
+}
+.demo-box{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  box-shadow:0 6px 20px rgba(21,48,91,.07);
+}
+.demo-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  color:var(--navy);
+  font:600 14.5px/1.3 inherit;
+  text-align:left;
+}
+.demo-toggle small{
+  color:var(--soft);
+  font-weight:400;
+  display:block;
+  margin-top:2px;
+  font-size:12.5px;
+}
+.demo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.demo-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+}
+.demo-card h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.demo-card p{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.yt-frame{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:10px;
+  background:#0f172a;
+}
+.yt-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--blue);
+  background:var(--white);
+  color:var(--blue-dark);
+  font:600 13px/1.2 inherit;
+  cursor:pointer;
+  text-decoration:none;
+}
+.yt-placeholder:hover{background:var(--tile)}
+
+/* Demo/preview notice when endpoint is not set yet */
+.config-banner{
+  background:var(--amber-bg);
+  border:1px solid var(--amber-line);
+  color:var(--amber);
+  border-radius:12px;
+  padding:12px 14px;
+  margin:14px 0;
+  font-size:13.5px;
+}
+
+/* Progress Stepper */
+.stepper-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  margin:16px 0;
+}
+.stepper-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+  font-size:13px;
+  color:var(--soft);
+}
+.draft-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  color:var(--soft);
+}
+.link-btn{
+  background:none;
+  border:0;
+  padding:0;
+  color:var(--blue);
+  font:500 12px/1 inherit;
+  cursor:pointer;
+  text-decoration:underline;
+}
+.progress-track{
+  height:7px;
+  background:var(--tile);
+  border-radius:999px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--navy));
+  border-radius:999px;
+  transition:width .25s ease;
+}
+.steps-list{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+.step-dot{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 8px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--soft);
+  font:600 12.5px/1.2 inherit;
+  cursor:pointer;
+  text-align:left;
+}
+.step-dot .num{
+  width:22px;
+  height:22px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  background:var(--tile);
+  color:var(--navy);
+  flex-shrink:0;
+}
+.step-dot.active{
+  background:var(--tile);
+  color:var(--navy);
+  border-color:#c6daf7;
+}
+.step-dot.active .num{
+  background:var(--navy);
+  color:var(--white);
+}
+.step-dot.done .num{
+  background:var(--green);
+  color:var(--white);
+}
+@media (max-width:640px){
+  .step-dot span.lbl{display:none}
+  .step-dot{justify-content:center;padding:6px}
+}
+
+/* Main Panel */
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 20px;
+  margin-bottom:18px;
+  box-shadow:0 4px 16px rgba(21,48,91,.04);
+}
+.panel h2{
+  margin:0 0 4px;
+  font-size:21px;
+  color:var(--navy);
+}
+.panel .lead{
+  margin:0 0 18px;
+  font-size:14.5px;
+  color:var(--soft);
+}
+.step-pane{display:none}
+.step-pane.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Choice Cards */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:11px;
+  margin-bottom:18px;
+}
+.choice-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  background:var(--white);
+  cursor:pointer;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+  text-align:left;
+}
+.choice-card:hover{border-color:var(--blue)}
+.choice-card.selected{
+  border-color:var(--blue);
+  background:#f2f7ff;
+  box-shadow:0 0 0 3px rgba(45,125,210,.12);
+}
+.choice-card .tag{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:var(--yellow);
+  color:var(--navy-dark);
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+}
+.choice-card .emoji{font-size:22px;line-height:1}
+.choice-card .title{font-weight:700;font-size:15px;color:var(--navy);padding-right:64px}
+.choice-card .desc{font-size:13px;color:var(--soft);line-height:1.4}
+
+/* Quantity & Price Estimator */
+.price-box{
+  background:linear-gradient(180deg,#f7faff 0%,var(--tile) 100%);
+  border:1px solid #c7daf5;
+  border-radius:14px;
+  padding:16px;
+}
+.qty-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.qty-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.qty-btn{
+  min-width:42px;
+  padding:7px 11px;
+  border-radius:10px;
+  border:1.5px solid #bfd4f2;
+  background:var(--white);
+  color:var(--navy);
+  font:700 14px/1 inherit;
+  cursor:pointer;
+}
+.qty-btn:hover{border-color:var(--blue)}
+.qty-btn.selected{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:var(--white);
+}
+.price-summary{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed #b9d0ef;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.price-total{
+  font-size:26px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.1;
+}
+.price-meta{
+  font-size:13px;
+  color:var(--soft);
+}
+.savings-pill{
+  display:inline-block;
+  margin-left:6px;
+  background:var(--green-bg);
+  color:var(--green);
+  border:1px solid var(--green-line);
+  border-radius:999px;
+  padding:2px 9px;
+  font-size:12px;
+  font-weight:700;
+}
+.deliverables{
+  margin:10px 0 0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  font-size:12.5px;
+  color:var(--navy);
+}
+
+/* Form Controls */
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+label.lbl{
+  display:block;
+  font-weight:700;
+  font-size:14px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+label.lbl .opt{font-weight:400;color:var(--soft);font-size:12.5px}
+label.lbl .req{color:var(--red)}
+.hint{font-size:12.5px;color:var(--soft);margin:5px 0 0}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
+  width:100%;
+  padding:11px 13px;
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  background:var(--white);
+  color:var(--ink);
+  font:15px/1.45 inherit;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(45,125,210,.15);
+}
+textarea{min-height:96px;resize:vertical}
+
+/* Chips */
+.chip-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.chip{
+  padding:7px 12px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--white);
+  color:var(--ink);
+  font:500 13.5px/1.2 inherit;
+  cursor:pointer;
+  transition:all .15s;
+}
+.chip:hover{border-color:var(--blue)}
+.chip.selected{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:var(--white);
+}
+
+/* Radio List Cards */
+.radio-stack{display:flex;flex-direction:column;gap:8px}
+.radio-card{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:11px 13px;
+  cursor:pointer;
+  background:var(--white);
+}
+.radio-card:hover{border-color:var(--blue)}
+.radio-card.selected{
+  border-color:var(--blue);
+  background:#f2f7ff;
+}
+.radio-card input{margin-top:3px;accent-color:var(--navy)}
+.radio-card strong{display:block;font-size:14px;color:var(--navy)}
+.radio-card span{display:block;font-size:12.5px;color:var(--soft)}
+
+/* Track Tabs for Multi-Song Orders */
+.track-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:14px;
+}
+.track-tab{
+  padding:6px 12px;
+  border-radius:10px;
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  color:var(--navy);
+  font:600 13px/1.2 inherit;
+  cursor:pointer;
+}
+.track-tab.active{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:var(--white);
+}
+
+/* Live GDPR Guard Alert */
+.gdpr-live{
+  margin-top:8px;
+  border-radius:11px;
+  padding:10px 12px;
+  font-size:13px;
+  display:none;
+}
+.gdpr-live.ok{
+  display:block;
+  background:var(--green-bg);
+  border:1px solid var(--green-line);
+  color:var(--green);
+}
+.gdpr-live.warn{
+  display:block;
+  background:var(--amber-bg);
+  border:1px solid var(--amber-line);
+  color:var(--amber);
+}
+
+/* Checkbox GDPR */
+.check-box{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  background:#fafcff;
+  font-size:13.5px;
+  cursor:pointer;
+}
+.check-box input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy);flex-shrink:0}
+
+/* Summary Box */
+.summary-box{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:16px;
+}
+.summary-box h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.summary-dl{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:8px 14px;
+  margin:0;
+  font-size:13.5px;
+}
+.summary-dl dt{color:var(--soft);font-size:12px;margin-bottom:1px}
+.summary-dl dd{margin:0;font-weight:600;color:var(--ink)}
+
+/* Error Box */
+.error-banner{
+  display:none;
+  background:var(--red-bg);
+  border:1px solid var(--red-line);
+  color:var(--red);
+  border-radius:11px;
+  padding:11px 14px;
+  font-size:13.5px;
+  margin-bottom:14px;
+  font-weight:500;
+}
+.error-banner.show{display:block}
+
+/* Navigation Actions */
+.nav-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 20px;
+  border-radius:12px;
+  border:1.5px solid transparent;
+  font:700 15px/1.2 inherit;
+  cursor:pointer;
+  text-decoration:none;
+  transition:background .15s,transform .05s;
+}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-primary{background:var(--navy);color:var(--white)}
+.btn-primary:hover:not(:disabled){background:var(--navy-dark)}
+.btn-submit{background:var(--green);color:var(--white)}
+.btn-submit:hover:not(:disabled){background:#166534}
+.btn-secondary{background:var(--white);border-color:var(--line);color:var(--navy)}
+.btn-secondary:hover:not(:disabled){border-color:var(--blue);background:var(--paper)}
+.btn-whatsapp{background:#25d366;color:#052e16}
+.btn-whatsapp:hover{background:#1ebe5b}
+
+/* Confirmation Screen */
+.success-panel{
+  display:none;
+  background:var(--white);
+  border:1.5px solid var(--green-line);
+  border-radius:var(--radius);
+  padding:26px 22px;
+  margin:18px 0;
+}
+.success-panel.show{display:block}
+.success-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--green-bg);
+  color:var(--green);
+  border:1px solid var(--green-line);
+  border-radius:999px;
+  padding:5px 12px;
+  font-weight:700;
+  font-size:13px;
+}
+.ref-code{
+  display:inline-block;
+  margin-top:6px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--tile);
+  color:var(--navy);
+  padding:4px 10px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:700;
+}
+.next-steps{
+  margin:16px 0;
+  padding:14px 16px;
+  background:var(--paper);
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+.next-steps ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--ink)}
+.next-steps li{margin-bottom:5px}
+
+/* Honeypot (hidden from humans) */
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Footer */
+footer.site-foot{
+  color:var(--soft);
+  font-size:13px;
+  line-height:1.6;
+  border-top:1px solid var(--line);
+  padding:18px 0 42px;
+  margin-top:24px;
+}
+@media print{
+  header.hero,.demo-strip,.stepper-card,.nav-actions,.no-print{display:none!important}
+  .success-panel{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Planificări și Proiectări Rapide · Melodii personalizate</div>
+    <h1>Comandă un cântec personalizat</h1>
+    <p class="sub">Cu prenumele copiilor, pasiunile lor și povestea voastră. Fără plată în avans — asculți un fragment demo înainte să plătești.</p>
+    <div class="trust-pills">
+      <span><strong>0 lei</strong> în avans</span>
+      <span>Demo audio 35–45s înainte de plată</span>
+      <span>MP3 + Negativ serbare + PDF versuri + Video</span>
+      <span>Fără cookie-uri · GDPR copii</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Compact real examples bar -->
+  <section class="demo-strip no-print">
+    <div class="demo-box">
+      <button type="button" class="demo-toggle" id="demoToggle" aria-expanded="false">
+        <div>
+          🎧 Ascultă 2 exemple reale înainte să începi (opțional)
+          <small>„Crăciun în clasa noastră” (Pop copii) și „SuperEroi în Clasa C” (Final de an)</small>
+        </div>
+        <span id="demoArrow" aria-hidden="true">▼</span>
+      </button>
+      <div class="demo-grid" id="demoGrid" hidden>
+        <div class="demo-card">
+          <h3>🎄 Crăciun în clasa noastră (Clasa I B)</h3>
+          <p>Pop vesel pentru grădiniță și școală primară, cu prenumele copiilor și versuri pe ecran.</p>
+          <div id="ytSlot1">
+            <button type="button" class="yt-placeholder" data-yt="DVhcrLRuESs" data-slot="ytSlot1">
+              ▶ Încarcă player YouTube aici
+            </button>
+          </div>
+        </div>
+        <div class="demo-card">
+          <h3>⚡ SuperEroi în Clasa C (Clasa a IV-a)</h3>
+          <p>Stil modern & energic pentru final de an, serbare sau clase mai mari.</p>
+          <div id="ytSlot2">
+            <button type="button" class="yt-placeholder" data-yt="qqvA883Wi9g" data-slot="ytSlot2">
+              ▶ Încarcă player YouTube aici
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="configBanner" class="config-banner" hidden>
+    <strong>Mod previzualizare locală:</strong> Linkul Google Apps Script nu este încă setat în <code>WIZARD_CONFIG.endpointUrl</code>. Poți testa toți cei 4 pași, iar la final vei vedea exact JSON-ul structurat care ar ajunge în Google Sheet & AgenticSuno.
+  </div>
+
+  <!-- Stepper -->
+  <section class="stepper-card no-print" id="stepperCard">
+    <div class="stepper-top">
+      <span id="stepStatusText"><strong>Pasul 1 din 4</strong> · Alege tipul melodiei și pachetul</span>
+      <span class="draft-badge">
+        <span id="draftSavedLabel">Salvat local în browser</span>
+        ·
+        <button type="button" class="link-btn" id="resetDraftBtn">Resetează</button>
+      </span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
+    <div class="steps-list" role="tablist">
+      <button type="button" class="step-dot active" data-goto="1"><span class="num">1</span><span class="lbl">Produs & Preț</span></button>
+      <button type="button" class="step-dot" data-goto="2"><span class="num">2</span><span class="lbl">Ocazie & Stil</span></button>
+      <button type="button" class="step-dot" data-goto="3"><span class="num">3</span><span class="lbl">Prenume & Poveste</span></button>
+      <button type="button" class="step-dot" data-goto="4"><span class="num">4</span><span class="lbl">Contact & Trimite</span></button>
+    </div>
+  </section>
+
+  <!-- Wizard Form -->
+  <form id="wizardForm" class="panel" novalidate>
+    <div id="errorBanner" class="error-banner" role="alert"></div>
+
+    <!-- Honeypot anti-spam -->
+    <div class="hp-field" aria-hidden="true">
+      <label for="website_url">Website</label>
+      <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+    </div>
+
+    <!-- ================= STEP 1 ================= -->
+    <div class="step-pane active" data-step="1">
+      <h2>1. Ce fel de melodie îți dorești?</h2>
+      <p class="lead">Alege categoria potrivită — adaptăm automat stilul, versurile și livrabilele (inclusiv negativul pentru serbare).</p>
+
+      <div class="card-grid" id="profileCards"></div>
+
+      <div class="price-box">
+        <div class="qty-row">
+          <div>
+            <label class="lbl" style="margin-bottom:2px">Câte melodii dorești în această comandă?</label>
+            <div class="hint" style="margin:0">Grilă unitară per comandă: 1 = 150 lei · 2 = 250 lei · 3–10 = 100 lei/melodie</div>
+          </div>
+          <div class="qty-pills" id="qtyPills"></div>
+        </div>
+
+        <div class="price-summary">
+          <div>
+            <div class="price-total" id="priceTotal">150 lei</div>
+            <div class="price-meta" id="priceMeta">1 melodie · preț standard (plata abia după aprobarea demo-ului)</div>
+          </div>
+          <div style="font-size:12.5px;color:var(--navy);font-weight:600;background:var(--white);padding:7px 11px;border-radius:10px;border:1px solid #c7daf5">
+            Fără avans · Plătești doar dacă îți place demo-ul
+          </div>
+        </div>
+
+        <ul class="deliverables">
+          <li>✓ Melodie MP3 320kbps</li>
+          <li>✓ Negativ curat pt. serbare</li>
+          <li>✓ PDF A4 cu versuri gata de tipărit</li>
+          <li>✓ Video MP4 1080p cu copertă</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= STEP 2 ================= -->
+    <div class="step-pane" data-step="2">
+      <h2>2. Ocazia, linia melodică și stilul</h2>
+      <p class="lead">Spune-ne pentru ce moment pregătim cântecul și cum ți-ar plăcea să sune.</p>
+
+      <div class="field">
+        <label class="lbl">Pentru ce ocazie? <span class="req">*</span></label>
+        <div class="chip-group" id="occasionChips"></div>
+        <input type="text" id="occasionCustom" placeholder="Scrie ocazia (ex. Serbare de Paște, Ziua Școlii, Aniversare 10 ani)..." style="margin-top:8px;display:none">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl" for="audienceAgeGroup" id="ageGroupLabel">Clasa sau grupa <span class="req">*</span></label>
+          <input type="text" id="audienceAgeGroup" placeholder="Ex: Clasa a II-a C (sau Grupa Mare — Buburuzele)">
+        </div>
+        <div class="field">
+          <label class="lbl" for="deadline">Până când ai nevoie de cântec? <span class="opt">(opțional)</span></label>
+          <input type="date" id="deadline">
+          <div class="hint">De obicei livrăm în 2–4 zile după aprobarea versurilor.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Linia melodică</label>
+        <div class="radio-stack" id="coverModeOptions"></div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Stil muzical preferat <span class="opt">(poți alege unul sau mai multe)</span></label>
+        <div class="chip-group" id="styleChips"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl">Voce preferată</label>
+          <div class="chip-group" id="voiceChips"></div>
+        </div>
+        <div class="field">
+          <label class="lbl">Limba cântecului</label>
+          <div class="chip-group" id="languageChips"></div>
+        </div>
+      </div>
+
+      <div class="field" id="singingField">
+        <label class="lbl">Copiii vor cânta ei cântecul la serbare? <span class="opt">(ne ajută la tempo și negativ)</span></label>
+        <div class="chip-group" id="singingChips"></div>
+      </div>
+    </div>
+
+    <!-- ================= STEP 3 ================= -->
+    <div class="step-pane" data-step="3">
+      <h2>3. Prenumele și povestea voastră</h2>
+      <p class="lead" id="step3Lead">Cu cât ne dai detalii mai calde despre copii și atmosfera clasei, cu atât versurile vor ieși mai emoționante.</p>
+
+      <div id="multiTrackHeader" hidden>
+        <div class="field">
+          <label class="lbl">Detalii pe fiecare melodie din pachet</label>
+          <div class="track-tabs" id="trackTabs"></div>
+          <div class="hint" style="margin-top:0">Poți completa detaliile fiecărei piese acum sau poți lăsa o idee pe scurt și o finisăm împreună pe WhatsApp.</div>
+        </div>
+      </div>
+
+      <div class="field" id="trackTitleField" hidden>
+        <label class="lbl" for="trackTitle">Titlu / temă pentru melodia curentă <span class="opt">(opțional)</span></label>
+        <input type="text" id="trackTitle" placeholder="Ex: Cântecul de Crăciun / Piesa despre vacanță">
+      </div>
+
+      <div class="field" id="childrenNamesField">
+        <label class="lbl" for="childrenNames" id="childrenNamesLabel">
+          Prenumele copiilor <span class="opt">(opțional acum — le poți trimite și ulterior pe WhatsApp)</span>
+        </label>
+        <textarea id="childrenNames" rows="5" placeholder="Exemple:
+Ana - îi place pictura
+Matei - fotbal și lego
+Ilinca - adoră poveștile
+
+Sau simplu, separate prin virgulă: Ana, Matei, Ilinca, David, Sara..."></textarea>
+        <div class="hint">
+          <strong>Important (GDPR copii):</strong> Te rugăm să scrii <strong>doar prenumele</strong>, fără nume de familie.
+        </div>
+        <div id="gdprLiveBox" class="gdpr-live"></div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="specialNotes" id="specialNotesLabel">Ce are special clasa / grupa voastră? <span class="opt">(pasiuni, mascotă, amintiri, mesajul dorit)</span></label>
+        <textarea id="specialNotes" rows="3" placeholder="Ex: Suntem o clasă unită și veselă, avem mascota ursulețul Bruno, ne place să cântăm și să facem proiecte împreună..."></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl" for="avoidNotes">Ce NU vrei să apară în cântec? <span class="opt">(opțional)</span></label>
+          <input type="text" id="avoidNotes" placeholder="Ex: fără cuvinte grele, fără referiri la note">
+        </div>
+        <div class="field">
+          <label class="lbl" for="childrenCount" id="childrenCountLabel">Câți copii sunt în total? <span class="opt">(opțional)</span></label>
+          <input type="text" id="childrenCount" placeholder="Ex: 22">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">De unde ai aflat de noi? <span class="opt">(opțional)</span></label>
+        <div class="chip-group" id="referralChips"></div>
+      </div>
+    </div>
+
+    <!-- ================= STEP 4 ================= -->
+    <div class="step-pane" data-step="4">
+      <h2>4. Date de contact & confirmare</h2>
+      <p class="lead">Îți scriem rapid cu confirmarea comenzii și cu prima variantă de versuri pentru aprobare — fără obligații de plată până nu asculți demo-ul.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="lbl" for="clientName">Numele tău <span class="req">*</span></label>
+          <input type="text" id="clientName" placeholder="Ex: Elena Popescu" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="lbl">Cum preferi să te contactez? <span class="req">*</span></label>
+          <div class="chip-group" id="channelChips"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="contactValue" id="contactValueLabel">Număr WhatsApp <span class="req">*</span></label>
+        <input type="text" id="contactValue" placeholder="Ex: 07XX XXX XXX">
+        <div class="hint" id="contactValueHint">Îți trimitem versurile și fragmentul demo audio direct aici.</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Publicare pe YouTube / exemplu pe pagină <span class="opt">(tu decizi 100%)</span></label>
+        <div class="radio-stack" id="youtubeConsentOptions"></div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Rezumatul cererii tale</h3>
+        <dl class="summary-dl" id="summaryList"></dl>
+      </div>
+
+      <div class="field">
+        <label class="check-box">
+          <input type="checkbox" id="gdprCheckbox">
+          <span>
+            Confirm că pentru copii am introdus <strong>doar prenume</strong> (fără nume de familie sau date sensibile) și sunt de acord ca datele acestei cereri să fie folosite exclusiv pentru realizarea melodiei, conform
+            <a href="https://docs.google.com/document/d/1-TQOi2HD4wi0TaN-aSK8SiIr4sXjlGpnjjo1esRKAwg/edit?usp=sharing" target="_blank" rel="noopener">Termenilor și Informării GDPR</a>
+            (datele și fișierele se șterg automat după 90 de zile de la livrare). <span class="req">*</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-actions">
+      <button type="button" class="btn btn-secondary" id="prevBtn" style="visibility:hidden">← Înapoi</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">Pasul următor →</button>
+      <button type="submit" class="btn btn-submit" id="submitBtn" style="display:none">✓ Trimite cererea</button>
+    </div>
+  </form>
+
+  <!-- Success Screen -->
+  <section class="success-panel" id="successPanel">
+    <div class="success-badge">✓ Cererea ta a fost înregistrată!</div>
+    <h2 style="margin:12px 0 4px;color:var(--navy)">Mulțumim, <span id="doneClientName"></span>!</h2>
+    <p style="margin:0 0 10px;color:var(--soft)">
+      Codul cererii tale: <span class="ref-code" id="doneRefCode">WIZ-2026-0001</span>
+    </p>
+
+    <div class="next-steps">
+      <strong style="color:var(--navy)">Ce urmează acum (4 pași simpli):</strong>
+      <ol>
+        <li>Te contactăm pe <strong id="doneChannel">WhatsApp</strong> ca să confirmăm detaliile și termenul.</li>
+        <li>Îți trimitem <strong>versurile personalizate</strong> să verifici că toate prenumele sunt corecte 100%.</li>
+        <li>După aprobarea versurilor, primești un <strong>fragment demo audio (35–45s)</strong> gratuit.</li>
+        <li>Abia dacă îți place demo-ul, faci plata și primești <strong>pachetul complet</strong> (MP3 + Negativ serbare + PDF versuri + Video MP4).</li>
+      </ol>
+    </div>
+
+    <div class="summary-box">
+      <h3>Rezumat salvat</h3>
+      <dl class="summary-dl" id="doneSummary"></dl>
+    </div>
+
+    <div id="previewPayloadBox" hidden style="margin-bottom:16px">
+      <details>
+        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--navy)">Vezi payload-ul JSON generat (mod previzualizare)</summary>
+        <pre id="previewPayloadPre" style="margin:8px 0 0;padding:12px;border-radius:10px;background:#0f172a;color:#e2e8f0;font-size:12px;overflow:auto;max-height:260px"></pre>
+      </details>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px" class="no-print">
+      <a id="whatsappShortcutBtn" class="btn btn-whatsapp" target="_blank" rel="noopener" style="display:none">
+        💬 Trimite-mi un semn și pe WhatsApp
+      </a>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ Tipărește / Salvează PDF</button>
+      <button type="button" class="btn btn-secondary" id="newOrderBtn">+ Trimite o altă cerere</button>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <p>
+      Pagina nu folosește cookie-uri și nu trimite date către terți de publicitate; draftul rămâne doar în browserul tău până când apeși „Trimite cererea”.
+      Operator: <strong>BOSNEANU ALEXANDRU-CONSTANTIN PERSOANĂ FIZICĂ AUTORIZATĂ</strong> · CUI 54398356 ·
+      <a href="mailto:acbosneanu@gmail.com">acbosneanu@gmail.com</a> ·
+      <a href="https://www.facebook.com/planificari.rapide" target="_blank" rel="noopener">Pagina de Facebook</a> ·
+      <a href="https://alexbosneanu.github.io/resurse/" target="_blank" rel="noopener">Resurse gratuite pentru învățătoare</a> ·
+      <a href="https://docs.google.com/document/d/1-TQOi2HD4wi0TaN-aSK8SiIr4sXjlGpnjjo1esRKAwg/edit?usp=sharing" target="_blank" rel="noopener">Termeni și Informare GDPR</a>.
+    </p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================================
+   CONFIGURARE RAPIDĂ (completezi o singură dată după deploy Google Apps Script)
+   ============================================================================ */
+const WIZARD_CONFIG = {
+  // Lipește aici URL-ul Web App din Google Apps Script (se termină în /exec)
+  // Exemplu: "https://script.google.com/macros/s/AKfycb.../exec"
+  endpointUrl: "https://script.google.com/macros/s/AKfycbxwXwxSMfjbN_m1Bf22nbW6nlHz7LQTkXmULv4ofNapZNR2M30WGG79a44dsAC5I7Bi/exec",
+
+  // Opțional: numărul tău WhatsApp internațional fără "+" (ex. "40722123456")
+  // Dacă e completat, pe ecranul final apare butonul „Trimite-mi un semn și pe WhatsApp”
+  whatsappPhone: "40744448959",
+
+  // Numele sursei trimis către Google Sheet & AgenticSuno
+  sourceLabel: "github_pages_wizard"
+};
+
+/* ============================================================================
+   CATALOG PRODUSE & PREȚURI (sincronizat 1-la-1 cu AgenticSuno seed.py)
+   ============================================================================ */
+const PROFILES = [
+  {
+    slug: "kindergarten_group",
+    emoji: "🧸",
+    title: "Cântecul grupei (Grădiniță)",
+    desc: "3–6 ani · versuri scurte, jucăușe și refren foarte ușor de memorat la serbare.",
+    isKids: true,
+    ageLabel: "Grupa (ex: Grupa Mare — Buburuzele)",
+    agePlaceholder: "Ex: Grupa Mijlocie — Albinuțele",
+    namesLabel: "Prenumele copiilor din grupă",
+    specialLabel: "Ce are grupa voastră special?"
+  },
+  {
+    slug: "class_song",
+    emoji: "🎒",
+    title: "Cântecul clasei (Primară)",
+    desc: "Pregătitoare – Clasa a IV-a · cu prenumele copiilor, pasiunile lor și negativ de serbare.",
+    badge: "Cel mai cerut",
+    isKids: true,
+    ageLabel: "Clasa",
+    agePlaceholder: "Ex: Clasa a II-a C",
+    namesLabel: "Prenumele copiilor din clasă",
+    specialLabel: "Ce are clasa voastră special?"
+  },
+  {
+    slug: "school_teen_song",
+    emoji: "🎧",
+    title: "Cântecul clasei (Gimnaziu / Liceu)",
+    desc: "11–18 ani · piesă pop/indie/rap modernă pentru banchet, final de an sau surpriză diriginte.",
+    isKids: true,
+    ageLabel: "Clasa",
+    agePlaceholder: "Ex: Clasa a VIII-a B",
+    namesLabel: "Prenumele elevilor (sau porecle prietenoase)",
+    specialLabel: "Glume interne, amintiri și atmosfera clasei"
+  },
+  {
+    slug: "child_song",
+    emoji: "🎁",
+    title: "Cântec pt. un copil (Părinți)",
+    desc: "Cadou unic pentru zi de naștere, botez sau surpriză — despre jucăriile și visurile lui.",
+    isKids: true,
+    ageLabel: "Vârsta copilului",
+    agePlaceholder: "Ex: 6 ani",
+    namesLabel: "Prenumele copilului (și eventual frați/prieteni)",
+    specialLabel: "Ce iubește copilul? (jucării, personaje, pasiuni, replici haioase)"
+  },
+  {
+    slug: "personal_dedication",
+    emoji: "💛",
+    title: "Dedicație / Eveniment (Adulți)",
+    desc: "Aniversare, nuntă, prieteni, familie sau parodie amuzantă de petrecere în orice stil.",
+    isKids: false,
+    ageLabel: "Pentru cine este dedicația?",
+    agePlaceholder: "Ex: Soția mea (aniversare 10 ani) / Colega de birou",
+    namesLabel: "Nume / prenume care vrei să apară în versuri",
+    specialLabel: "Povestea, amintirile sau mesajul pe care vrei să îl transmiți"
+  }
+];
+
+const OCCASIONS = [
+  "Crăciun",
+  "Final de an / Serbare",
+  "8 Martie / Ziua Mamei",
+  "Zi de naștere",
+  "Surpriză fără ocazie anume",
+  "Banchet / Absolvire",
+  "Altă ocazie"
+];
+
+const COVER_MODES = [
+  {
+    id: "new_melody",
+    title: "Melodie 100% originală",
+    desc: "Creăm o linie melodică complet nouă, potrivită stilului și versurilor voastre."
+  },
+  {
+    id: "cover_craciun_1b",
+    title: "Pe linia melodică a demo-ului „Crăciun în clasa noastră”",
+    desc: "Păstrăm același ritm vesel și refren din demo, dar cu prenumele și povestea voastră (Mod Cover)."
+  },
+  {
+    id: "cover_supereroi_c",
+    title: "Pe linia melodică a demo-ului „SuperEroi în Clasa C”",
+    desc: "Stil modern & energic pentru final de an, adaptat cu prenumele și talentele clasei voastre."
+  }
+];
+
+const STYLES = [
+  "Vesel, pop pentru copii",
+  "Atmosferă de Crăciun / clopoței",
+  "Modern / upbeat",
+  "Hip-hop / Rap pozitiv",
+  "Baladă caldă / emoționantă",
+  "Folk / chitară acustică",
+  "Las la alegerea voastră"
+];
+
+const VOICES = [
+  "Nu contează",
+  "Voce feminină caldă",
+  "Voce masculină",
+  "Cor / voci vesele"
+];
+
+const LANGUAGES = [
+  "Română",
+  "Engleză",
+  "Română + câteva cuvinte în engleză"
+];
+
+const SINGING_OPTIONS = [
+  "Da, copiii vor cânta la serbare (vrem negativ)",
+  "Îl ascultăm / dansăm pe el",
+  "Nu știm încă"
+];
+
+const REFERRALS = [
+  "Facebook",
+  "YouTube",
+  "TikTok / Instagram",
+  "Recomandare colegă / prieten",
+  "Site-ul cu resurse gratuite"
+];
+
+const CHANNELS = [
+  { id: "whatsapp", label: "WhatsApp", inputLabel: "Număr WhatsApp", placeholder: "Ex: 07XX XXX XXX", hint: "Îți trimitem versurile și demo-ul audio direct pe WhatsApp." },
+  { id: "messenger", label: "Facebook Messenger", inputLabel: "Numele tău pe Facebook (sau link profil)", placeholder: "Ex: Elena Popescu (sau link profil)", hint: "Te căutăm pe Messenger ca să îți trimitem versurile și demo-ul." },
+  { id: "email", label: "Email", inputLabel: "Adresa de email", placeholder: "Ex: elena@exemplu.ro", hint: "Îți trimitem confirmarea, versurile și demo-ul pe email." },
+  { id: "telefon", label: "Telefon / SMS", inputLabel: "Număr de telefon", placeholder: "Ex: 07XX XXX XXX", hint: "Te contactăm telefonic / SMS pentru confirmare." }
+];
+
+const YOUTUBE_OPTIONS = [
+  {
+    id: "none",
+    title: "Doar privat (recomandat implicit)",
+    desc: "Primești fișierele direct (MP3, negativ, PDF, video); cântecul nu se publică pe YouTube sau pe pagină."
+  },
+  {
+    id: "unlisted",
+    title: "YouTube Nelistat (Unlisted — doar cu link)",
+    desc: "Videoul nu apare la căutări și îl pot vedea doar părinții/persoanele cărora le trimiți tu linkul."
+  },
+  {
+    id: "public",
+    title: "Sunt de acord cu publicare / fragment demo pe pagină",
+    desc: "Doar cu prenume (fără nume de familie sau școală). Îți cerem confirmare scrisă separată înainte de publicare."
+  }
+];
+
+/* ============================================================================
+   STATE & PERSISTENCE (localStorage — fără cookie-uri)
+   ============================================================================ */
+const STORAGE_KEY = "agenticsuno_order_wizard_v1";
+
+function createDefaultTrack(index) {
+  return {
+    track_number: index + 1,
+    title: "",
+    children_names_raw: "",
+    special_notes: "",
+    avoid_notes: ""
+  };
+}
+
+function createDefaultState() {
+  return {
+    step: 1,
+    product_profile_slug: "class_song",
+    track_count: 1,
+    occasion: "Crăciun",
+    occasion_custom: "",
+    audience_age_group: "",
+    deadline: "",
+    cover_mode: "new_melody",
+    styles: ["Vesel, pop pentru copii"],
+    voice: "Nu contează",
+    language: "Română",
+    kids_singing: "Da, copiii vor cânta la serbare (vrem negativ)",
+    children_count: "",
+    referral_source: "",
+    active_track_idx: 0,
+    tracks: [createDefaultTrack(0)],
+    client_name: "",
+    client_contact_channel: "whatsapp",
+    client_contact_value: "",
+    youtube_consent: "none",
+    gdpr_accepted: false
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const merged = { ...createDefaultState(), ...parsed };
+    if (!Array.isArray(merged.tracks) || merged.tracks.length === 0) {
+      merged.tracks = [createDefaultTrack(0)];
+    }
+    return merged;
+  } catch {
+    return createDefaultState();
+  }
+}
+
+let state = loadState();
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const lbl = document.getElementById("draftSavedLabel");
+    if (lbl) lbl.textContent = "Draft salvat automat";
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function calcPriceRon(n) {
+  const count = Math.max(1, Math.min(10, Number(n) || 1));
+  if (count === 1) return 150;
+  if (count === 2) return 250;
+  return count * 100;
+}
+
+function getSelectedProfile() {
+  return PROFILES.find(p => p.slug === state.product_profile_slug) || PROFILES[1];
+}
+
+function getEffectiveOccasion() {
+  return state.occasion === "Altă ocazie"
+    ? (state.occasion_custom.trim() || "Altă ocazie")
+    : state.occasion;
+}
+
+function ensureTracksLength(n) {
+  const count = Math.max(1, Math.min(10, Number(n) || 1));
+  while (state.tracks.length < count) {
+    state.tracks.push(createDefaultTrack(state.tracks.length));
+  }
+  state.tracks = state.tracks.slice(0, count).map((t, idx) => ({ ...t, track_number: idx + 1 }));
+  if (state.active_track_idx >= count) state.active_track_idx = 0;
+}
+
+/* ============================================================================
+   LIVE GDPR & NAME PARSER (matching backend order_intake.py)
+   ============================================================================ */
+function parseFirstNames(raw) {
+  if (!raw || !raw.trim()) return [];
+  const text = raw.trim();
+  const pieces = text.includes("\n")
+    ? text.split(/[\n;•|]+/)
+    : text.split(/[,;\n•|]+|\s+și\s+|\s+si\s+/i);
+
+  const names = [];
+  const seen = new Set();
+  for (const piece of pieces) {
+    let entry = piece.trim().replace(/^\d+[\.)\-\s]+/, "");
+    entry = entry.split(/\s+[-–—:]\s+|:\s*|\s*\(/)[0];
+    const token = entry.replace(/^[ .,\-;:]+|[ .,\-;:]+$/g, "");
+    if (!token || /^\d+$/.test(token)) continue;
+    const low = token.toLowerCase();
+    if (!seen.has(low)) {
+      seen.add(low);
+      names.push(token);
+    }
+  }
+  return names;
+}
+
+const DOUBLE_FIRST_NAMES = new Set([
+  "ana maria", "maria ioana", "ioana maria", "elena maria", "andreea maria",
+  "alexandru ionut", "david andrei", "matei andrei", "luca andrei", "stefan andrei",
+  "maria alexandra", "daria maria", "sara maria", "sofia maria", "antonia maria"
+]);
+
+function checkLiveGdpr(raw, isKids) {
+  const names = parseFirstNames(raw);
+  const warnings = [];
+  if (isKids) {
+    const suspicious = [];
+    for (const n of names) {
+      const words = n.split(/\s+/).filter(Boolean);
+      const norm = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (words.length >= 3 || (words.length === 2 && !DOUBLE_FIRST_NAMES.has(norm) && !n.includes("-"))) {
+        suspicious.push(n);
+      }
+    }
+    if (suspicious.length > 0) {
+      warnings.push(
+        `Posibil nume de familie detectat (${suspicious.slice(0, 3).join(", ")}). Pentru GDPR copii, păstrează doar prenumele; pentru pasiuni pune o cratimă (ex. „Ana - pictură”).`
+      );
+    }
+  }
+  if (/\b07\d{8}\b|\b\d{13}\b/.test(raw || "")) {
+    warnings.push("Te rugăm să nu treci numere de telefon sau CNP în lista copiilor.");
+  }
+  return { names, warnings };
+}
+
+/* ============================================================================
+   RENDERING
+   ============================================================================ */
+function renderStep1() {
+  const container = document.getElementById("profileCards");
+  container.innerHTML = PROFILES.map(p => `
+    <button type="button" class="choice-card ${state.product_profile_slug === p.slug ? "selected" : ""}" data-profile="${p.slug}">
+      ${p.badge ? `<span class="tag">${p.badge}</span>` : ""}
+      <span class="emoji">${p.emoji}</span>
+      <span class="title">${p.title}</span>
+      <span class="desc">${p.desc}</span>
+    </button>
+  `).join("");
+
+  container.querySelectorAll("[data-profile]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.product_profile_slug = btn.dataset.profile;
+      saveState();
+      renderStep1();
+      renderDynamicLabels();
+    });
+  });
+
+  const qtyContainer = document.getElementById("qtyPills");
+  qtyContainer.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `
+    <button type="button" class="qty-btn ${state.track_count === n ? "selected" : ""}" data-qty="${n}">${n}</button>
+  `).join("");
+
+  qtyContainer.querySelectorAll("[data-qty]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.track_count = Number(btn.dataset.qty);
+      ensureTracksLength(state.track_count);
+      saveState();
+      renderStep1();
+      renderStep3TrackArea();
+    });
+  });
+
+  const total = calcPriceRon(state.track_count);
+  const full = state.track_count * 150;
+  const savings = Math.max(0, full - total);
+  const perSong = Math.round(total / state.track_count);
+
+  document.getElementById("priceTotal").textContent = `${total} lei`;
+  const metaEl = document.getElementById("priceMeta");
+  if (state.track_count === 1) {
+    metaEl.innerHTML = `1 melodie · preț standard (plata după aprobarea demo-ului)`;
+  } else {
+    metaEl.innerHTML = `${state.track_count} melodii × ${perSong} lei/melodie <span class="savings-pill">Economisești ${savings} lei</span>`;
+  }
+}
+
+function renderChipGroup(containerId, items, currentValue, onSelect, multi = false) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(item => {
+    const val = typeof item === "string" ? item : item.id;
+    const lbl = typeof item === "string" ? item : item.label;
+    const isSel = multi ? currentValue.includes(val) : currentValue === val;
+    return `<button type="button" class="chip ${isSel ? "selected" : ""}" data-val="${escapeHtml(val)}">${escapeHtml(lbl)}</button>`;
+  }).join("");
+  el.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => onSelect(btn.dataset.val));
+  });
+}
+
+function renderStep2() {
+  renderChipGroup("occasionChips", OCCASIONS, state.occasion, val => {
+    state.occasion = val;
+    saveState();
+    renderStep2();
+  });
+  const customInput = document.getElementById("occasionCustom");
+  customInput.style.display = state.occasion === "Altă ocazie" ? "block" : "none";
+  customInput.value = state.occasion_custom;
+
+  document.getElementById("audienceAgeGroup").value = state.audience_age_group;
+  document.getElementById("deadline").value = state.deadline;
+
+  const coverEl = document.getElementById("coverModeOptions");
+  coverEl.innerHTML = COVER_MODES.map(m => `
+    <label class="radio-card ${state.cover_mode === m.id ? "selected" : ""}">
+      <input type="radio" name="coverMode" value="${m.id}" ${state.cover_mode === m.id ? "checked" : ""}>
+      <div><strong>${m.title}</strong><span>${m.desc}</span></div>
+    </label>
+  `).join("");
+  coverEl.querySelectorAll("input[name=coverMode]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      state.cover_mode = inp.value;
+      saveState();
+      renderStep2();
+    });
+  });
+
+  renderChipGroup("styleChips", STYLES, state.styles, val => {
+    if (val === "Las la alegerea voastră") {
+      state.styles = [val];
+    } else {
+      let next = state.styles.filter(s => s !== "Las la alegerea voastră");
+      if (next.includes(val)) next = next.filter(s => s !== val);
+      else next.push(val);
+      state.styles = next.length ? next : ["Las la alegerea voastră"];
+    }
+    saveState();
+    renderStep2();
+  }, true);
+
+  renderChipGroup("voiceChips", VOICES, state.voice, val => {
+    state.voice = val;
+    saveState();
+    renderStep2();
+  });
+
+  renderChipGroup("languageChips", LANGUAGES, state.language, val => {
+    state.language = val;
+    saveState();
+    renderStep2();
+  });
+
+  renderChipGroup("singingChips", SINGING_OPTIONS, state.kids_singing, val => {
+    state.kids_singing = val;
+    saveState();
+    renderStep2();
+  });
+
+  renderDynamicLabels();
+}
+
+function renderDynamicLabels() {
+  const prof = getSelectedProfile();
+  document.getElementById("ageGroupLabel").innerHTML = `${prof.ageLabel} <span class="req">*</span>`;
+  document.getElementById("audienceAgeGroup").placeholder = prof.agePlaceholder;
+  document.getElementById("childrenNamesLabel").innerHTML = `${prof.namesLabel} <span class="opt">(opțional acum — le poți trimite și ulterior)</span>`;
+  document.getElementById("specialNotesLabel").innerHTML = `${prof.specialLabel} <span class="opt">(pasiuni, amintiri, mesajul dorit)</span>`;
+  document.getElementById("singingField").style.display = prof.isKids ? "block" : "none";
+  document.getElementById("childrenCountLabel").parentElement.style.display = prof.isKids ? "block" : "none";
+}
+
+function renderStep3TrackArea() {
+  ensureTracksLength(state.track_count);
+  const multi = state.track_count > 1;
+  document.getElementById("multiTrackHeader").hidden = !multi;
+  document.getElementById("trackTitleField").hidden = !multi;
+
+  if (multi) {
+    const tabsEl = document.getElementById("trackTabs");
+    tabsEl.innerHTML = state.tracks.map((t, i) => {
+      const cnt = parseFirstNames(t.children_names_raw).length;
+      const suffix = cnt > 0 ? ` (${cnt})` : "";
+      return `<button type="button" class="track-tab ${i === state.active_track_idx ? "active" : ""}" data-tidx="${i}">Melodia #${i + 1}${suffix}</button>`;
+    }).join("");
+    tabsEl.querySelectorAll(".track-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.active_track_idx = Number(btn.dataset.tidx);
+        saveState();
+        renderStep3TrackArea();
+      });
+    });
+  }
+
+  const cur = state.tracks[state.active_track_idx] || state.tracks[0];
+  document.getElementById("trackTitle").value = cur.title || "";
+  document.getElementById("childrenNames").value = cur.children_names_raw || "";
+  document.getElementById("specialNotes").value = cur.special_notes || "";
+  document.getElementById("avoidNotes").value = cur.avoid_notes || "";
+  document.getElementById("childrenCount").value = state.children_count || "";
+
+  updateLiveGdprBox();
+
+  renderChipGroup("referralChips", REFERRALS, state.referral_source, val => {
+    state.referral_source = state.referral_source === val ? "" : val;
+    saveState();
+    renderStep3TrackArea();
+  });
+}
+
+function updateLiveGdprBox() {
+  const cur = state.tracks[state.active_track_idx] || state.tracks[0];
+  const prof = getSelectedProfile();
+  const box = document.getElementById("gdprLiveBox");
+  const raw = cur.children_names_raw || "";
+  if (!raw.trim()) {
+    box.className = "gdpr-live";
+    box.textContent = "";
+    return;
+  }
+  const { names, warnings } = checkLiveGdpr(raw, prof.isKids);
+  if (warnings.length > 0) {
+    box.className = "gdpr-live warn";
+    box.innerHTML = `<strong>⚠️ Atenție GDPR (${names.length} nume detectate):</strong> ${escapeHtml(warnings.join(" "))}`;
+  } else {
+    box.className = "gdpr-live ok";
+    box.innerHTML = `<strong>✓ Arată curat:</strong> ${names.length} ${names.length === 1 ? "prenume detectat" : "prenume detectate"} (${escapeHtml(names.slice(0, 8).join(", "))}${names.length > 8 ? "…" : ""}).`;
+  }
+}
+
+function renderStep4() {
+  document.getElementById("clientName").value = state.client_name;
+  renderChipGroup("channelChips", CHANNELS, state.client_contact_channel, val => {
+    state.client_contact_channel = val;
+    saveState();
+    renderStep4();
+  });
+
+  const ch = CHANNELS.find(c => c.id === state.client_contact_channel) || CHANNELS[0];
+  document.getElementById("contactValueLabel").innerHTML = `${ch.inputLabel} <span class="req">*</span>`;
+  const cv = document.getElementById("contactValue");
+  cv.placeholder = ch.placeholder;
+  cv.value = state.client_contact_value;
+  document.getElementById("contactValueHint").textContent = ch.hint;
+
+  const ytEl = document.getElementById("youtubeConsentOptions");
+  ytEl.innerHTML = YOUTUBE_OPTIONS.map(o => `
+    <label class="radio-card ${state.youtube_consent === o.id ? "selected" : ""}">
+      <input type="radio" name="ytConsent" value="${o.id}" ${state.youtube_consent === o.id ? "checked" : ""}>
+      <div><strong>${o.title}</strong><span>${o.desc}</span></div>
+    </label>
+  `).join("");
+  ytEl.querySelectorAll("input[name=ytConsent]").forEach(inp => {
+    inp.addEventListener("change", () => {
+      state.youtube_consent = inp.value;
+      saveState();
+      renderStep4();
+    });
+  });
+
+  document.getElementById("gdprCheckbox").checked = Boolean(state.gdpr_accepted);
+  renderSummaryInto("summaryList");
+}
+
+function renderSummaryInto(targetId) {
+  const prof = getSelectedProfile();
+  const total = calcPriceRon(state.track_count);
+  const totalNames = state.tracks.reduce((acc, t) => acc + parseFirstNames(t.children_names_raw).length, 0);
+  const coverObj = COVER_MODES.find(c => c.id === state.cover_mode) || COVER_MODES[0];
+  const ytObj = YOUTUBE_OPTIONS.find(y => y.id === state.youtube_consent) || YOUTUBE_OPTIONS[0];
+  const chObj = CHANNELS.find(c => c.id === state.client_contact_channel) || CHANNELS[0];
+
+  const items = [
+    ["Produs", prof.title],
+    ["Pachet & Preț estimat", `${state.track_count} ${state.track_count === 1 ? "melodie" : "melodii"} · ${total} lei (plată după demo)`],
+    ["Ocazie & Grupă/Clasă", `${getEffectiveOccasion()} · ${state.audience_age_group || "—"}`],
+    ["Linie melodică", coverObj.title],
+    ["Stil & Limbă", `${state.styles.join(", ")} · ${state.language}`],
+    ["Prenume introduse", totalNames > 0 ? `${totalNames} prenume` : "Se trimit ulterior pe chat"],
+    ["Contact preferat", `${chObj.label}: ${state.client_contact_value || "—"}`],
+    ["Publicare YouTube", ytObj.title]
+  ];
+  if (state.deadline) items.splice(3, 0, ["Termen orientativ", state.deadline]);
+
+  document.getElementById(targetId).innerHTML = items.map(([k, v]) => `
+    <div><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd></div>
+  `).join("");
+}
+
+/* ============================================================================
+   STEP NAVIGATION & VALIDATION
+   ============================================================================ */
+const STEP_TITLES = [
+  "",
+  "Alege tipul melodiei și pachetul",
+  "Ocazia, linia melodică și stilul",
+  "Prenumele și povestea voastră",
+  "Date de contact și confirmare"
+];
+
+function showError(msg) {
+  const box = document.getElementById("errorBanner");
+  if (!msg) {
+    box.classList.remove("show");
+    box.textContent = "";
+    return;
+  }
+  box.textContent = msg;
+  box.classList.add("show");
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function validateStep(stepNum) {
+  showError("");
+  if (stepNum === 2) {
+    if (state.occasion === "Altă ocazie" && !state.occasion_custom.trim()) {
+      showError("Te rugăm să scrii ocazia pentru care pregătim cântecul.");
+      document.getElementById("occasionCustom").focus();
+      return false;
+    }
+    if (!state.audience_age_group.trim()) {
+      showError("Te rugăm să completezi clasa, grupa sau vârsta.");
+      document.getElementById("audienceAgeGroup").focus();
+      return false;
+    }
+  }
+  if (stepNum === 4) {
+    if (!state.client_name.trim()) {
+      showError("Te rugăm să completezi numele tău.");
+      document.getElementById("clientName").focus();
+      return false;
+    }
+    if (!state.client_contact_value.trim()) {
+      showError("Te rugăm să completezi datele de contact (telefon, Messenger sau email).");
+      document.getElementById("contactValue").focus();
+      return false;
+    }
+    if (state.client_contact_channel === "email" && !state.client_contact_value.includes("@")) {
+      showError("Te rugăm să introduci o adresă de email validă.");
+      document.getElementById("contactValue").focus();
+      return false;
+    }
+    if (!state.gdpr_accepted) {
+      showError("Te rugăm să bifezi acordul GDPR pentru a putea trimite cererea.");
+      document.getElementById("gdprCheckbox").focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+function goToStep(targetStep) {
+  const clamped = Math.max(1, Math.min(4, targetStep));
+  state.step = clamped;
+  saveState();
+
+  document.querySelectorAll(".step-pane").forEach(pane => {
+    pane.classList.toggle("active", Number(pane.dataset.step) === clamped);
+  });
+  document.querySelectorAll(".step-dot").forEach(dot => {
+    const s = Number(dot.dataset.goto);
+    dot.classList.toggle("active", s === clamped);
+    dot.classList.toggle("done", s < clamped);
+  });
+
+  document.getElementById("progressFill").style.width = `${clamped * 25}%`;
+  document.getElementById("stepStatusText").innerHTML = `<strong>Pasul ${clamped} din 4</strong> · ${STEP_TITLES[clamped]}`;
+  document.getElementById("prevBtn").style.visibility = clamped > 1 ? "visible" : "hidden";
+  document.getElementById("nextBtn").style.display = clamped < 4 ? "inline-flex" : "none";
+  document.getElementById("submitBtn").style.display = clamped === 4 ? "inline-flex" : "none";
+
+  if (clamped === 1) renderStep1();
+  if (clamped === 2) renderStep2();
+  if (clamped === 3) renderStep3TrackArea();
+  if (clamped === 4) renderStep4();
+  showError("");
+  window.scrollTo({ top: Math.max(0, document.getElementById("stepperCard").offsetTop - 12), behavior: "smooth" });
+}
+
+/* ============================================================================
+   PAYLOAD BUILDER & SUBMISSION (Google Apps Script CORS-safe POST)
+   ============================================================================ */
+function buildOrderPayload() {
+  ensureTracksLength(state.track_count);
+  const prof = getSelectedProfile();
+  const occasion = getEffectiveOccasion();
+  const styleParts = [...state.styles];
+  if (state.voice && state.voice !== "Nu contează") styleParts.push(`Voce: ${state.voice}`);
+  if (state.language) styleParts.push(`Limbă: ${state.language}`);
+  const styleJoined = styleParts.join(" • ");
+
+  const tracks = state.tracks.map((t, idx) => {
+    const names = parseFirstNames(t.children_names_raw);
+    const notesParts = [];
+    if (t.children_names_raw && /[-–—:(]/.test(t.children_names_raw)) {
+      notesParts.push(`Detalii copii:\n${t.children_names_raw.trim()}`);
+    }
+    if (t.special_notes && t.special_notes.trim()) {
+      notesParts.push(`Ce are special: ${t.special_notes.trim()}`);
+    }
+    if (t.avoid_notes && t.avoid_notes.trim()) {
+      notesParts.push(`De EVITAT în cântec: ${t.avoid_notes.trim()}`);
+    }
+    const defaultTitle = state.track_count > 1
+      ? `${occasion} — Piesa ${idx + 1}`
+      : `${occasion} — ${state.audience_age_group.trim() || state.client_name.trim()}`;
+
+    return {
+      track_number: idx + 1,
+      title: (t.title || "").trim() || defaultTitle,
+      children_first_names: names,
+      children_names_raw: (t.children_names_raw || "").trim(),
+      theme_notes: notesParts.join("\n\n"),
+      musical_style_request: styleJoined
+    };
+  });
+
+  return {
+    schema_version: "1.0",
+    source: WIZARD_CONFIG.sourceLabel,
+    submitted_at: new Date().toISOString(),
+    _hp: document.getElementById("website_url").value || "",
+    product_profile_slug: state.product_profile_slug,
+    product_profile_name: prof.title,
+    track_count: state.track_count,
+    estimated_price_ron: calcPriceRon(state.track_count),
+    client_name: state.client_name.trim(),
+    client_contact_channel: state.client_contact_channel,
+    client_contact_value: state.client_contact_value.trim(),
+    audience_age_group: state.audience_age_group.trim(),
+    occasion,
+    deadline: state.deadline || "",
+    cover_mode: state.cover_mode,
+    musical_style_request: styleJoined,
+    voice_preference: state.voice,
+    language: state.language,
+    kids_singing: prof.isKids ? state.kids_singing : "",
+    children_count: prof.isKids ? state.children_count.trim() : "",
+    referral_source: state.referral_source,
+    youtube_consent: state.youtube_consent,
+    gdpr_accepted: Boolean(state.gdpr_accepted),
+    tracks
+  };
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+  if (!validateStep(4)) return;
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Se trimite cererea...";
+
+  const payload = buildOrderPayload();
+  const endpoint = (WIZARD_CONFIG.endpointUrl || "").trim();
+
+  try {
+    let refCode = `WIZ-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+    let isPreview = false;
+
+    if (!endpoint) {
+      // Preview mode when Google Apps Script URL isn't configured yet
+      isPreview = true;
+      await new Promise(r => setTimeout(r, 350));
+    } else {
+      // text/plain avoids CORS preflight OPTIONS on Google Apps Script Web Apps
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch { /* ignore non-JSON fallback */ }
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `Serverul a răspuns cu eroarea ${res.status}. Te rugăm să încerci din nou.`);
+      }
+      if (data.submission_id) refCode = data.submission_id;
+    }
+
+    // Show confirmation screen
+    document.getElementById("doneClientName").textContent = payload.client_name;
+    document.getElementById("doneRefCode").textContent = refCode;
+    const chObj = CHANNELS.find(c => c.id === payload.client_contact_channel) || CHANNELS[0];
+    document.getElementById("doneChannel").textContent = `${chObj.label} (${payload.client_contact_value})`;
+    renderSummaryInto("doneSummary");
+
+    const previewBox = document.getElementById("previewPayloadBox");
+    if (isPreview) {
+      previewBox.hidden = false;
+      document.getElementById("previewPayloadPre").textContent = JSON.stringify(payload, null, 2);
+    } else {
+      previewBox.hidden = true;
+    }
+
+    const waBtn = document.getElementById("whatsappShortcutBtn");
+    if (WIZARD_CONFIG.whatsappPhone) {
+      const msg = encodeURIComponent(
+        `Bună! Am trimis cererea ${refCode} din formular pentru ${payload.product_profile_name} (${payload.track_count} ${payload.track_count === 1 ? "melodie" : "melodii"}, ocazia: ${payload.occasion}). Numele meu: ${payload.client_name}.`
+      );
+      waBtn.href = `https://wa.me/${WIZARD_CONFIG.whatsappPhone}?text=${msg}`;
+      waBtn.style.display = "inline-flex";
+    } else {
+      waBtn.style.display = "none";
+    }
+
+    document.getElementById("wizardForm").style.display = "none";
+    document.getElementById("stepperCard").style.display = "none";
+    document.getElementById("successPanel").classList.add("show");
+    localStorage.removeItem(STORAGE_KEY);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    showError(err instanceof Error ? err.message : "Nu am putut trimite cererea. Verifică conexiunea și încearcă din nou.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✓ Trimite cererea";
+  }
+}
+
+/* ============================================================================
+   UTILITIES & EVENT BINDINGS
+   ============================================================================ */
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Demo toggle & lazy YouTube embeds
+document.getElementById("demoToggle").addEventListener("click", () => {
+  const grid = document.getElementById("demoGrid");
+  const isOpen = !grid.hidden;
+  grid.hidden = isOpen;
+  document.getElementById("demoToggle").setAttribute("aria-expanded", String(!isOpen));
+  document.getElementById("demoArrow").textContent = isOpen ? "▼" : "▲";
+});
+
+document.querySelectorAll("[data-yt]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.yt;
+    const slot = document.getElementById(btn.dataset.slot);
+    slot.innerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="Demo melodie personalizată" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  });
+});
+
+// Input listeners
+document.getElementById("occasionCustom").addEventListener("input", e => {
+  state.occasion_custom = e.target.value;
+  saveState();
+});
+document.getElementById("audienceAgeGroup").addEventListener("input", e => {
+  state.audience_age_group = e.target.value;
+  saveState();
+});
+document.getElementById("deadline").addEventListener("input", e => {
+  state.deadline = e.target.value;
+  saveState();
+});
+document.getElementById("trackTitle").addEventListener("input", e => {
+  state.tracks[state.active_track_idx].title = e.target.value;
+  saveState();
+});
+document.getElementById("childrenNames").addEventListener("input", e => {
+  state.tracks[state.active_track_idx].children_names_raw = e.target.value;
+  saveState();
+  updateLiveGdprBox();
+});
+document.getElementById("specialNotes").addEventListener("input", e => {
+  state.tracks[state.active_track_idx].special_notes = e.target.value;
+  saveState();
+});
+document.getElementById("avoidNotes").addEventListener("input", e => {
+  state.tracks[state.active_track_idx].avoid_notes = e.target.value;
+  saveState();
+});
+document.getElementById("childrenCount").addEventListener("input", e => {
+  state.children_count = e.target.value;
+  saveState();
+});
+document.getElementById("clientName").addEventListener("input", e => {
+  state.client_name = e.target.value;
+  saveState();
+  renderSummaryInto("summaryList");
+});
+document.getElementById("contactValue").addEventListener("input", e => {
+  state.client_contact_value = e.target.value;
+  saveState();
+  renderSummaryInto("summaryList");
+});
+document.getElementById("gdprCheckbox").addEventListener("change", e => {
+  state.gdpr_accepted = e.target.checked;
+  saveState();
+});
+
+// Navigation buttons
+document.getElementById("prevBtn").addEventListener("click", () => goToStep(state.step - 1));
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (validateStep(state.step)) goToStep(state.step + 1);
+});
+document.querySelectorAll(".step-dot").forEach(dot => {
+  dot.addEventListener("click", () => {
+    const target = Number(dot.dataset.goto);
+    if (target < state.step || validateStep(state.step)) goToStep(target);
+  });
+});
+
+document.getElementById("resetDraftBtn").addEventListener("click", () => {
+  if (!window.confirm("Resetezi formularul și ștergi datele salvate în browser?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = createDefaultState();
+  goToStep(1);
+});
+
+document.getElementById("newOrderBtn").addEventListener("click", () => {
+  state = createDefaultState();
+  document.getElementById("successPanel").classList.remove("show");
+  document.getElementById("wizardForm").style.display = "block";
+  document.getElementById("stepperCard").style.display = "block";
+  goToStep(1);
+});
+
+document.getElementById("wizardForm").addEventListener("submit", submitOrder);
+
+// Init
+if (!WIZARD_CONFIG.endpointUrl) {
+  document.getElementById("configBanner").hidden = false;
+}
+goToStep(state.step || 1);
+</script>
+</body>
+</html>

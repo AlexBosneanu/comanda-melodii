@@ -648,6 +648,66 @@ textarea{min-height:96px;resize:vertical}
 .next-steps ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--ink)}
 .next-steps li{margin-bottom:5px}
 
+/* Quick Contact Trust Bar */
+.contact-bar{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin:0 0 16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:0 4px 14px rgba(21,48,91,.04);
+}
+.contact-bar-text{flex:1 1 280px}
+.contact-bar-title{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:700;
+  font-size:14.5px;
+  color:var(--navy);
+}
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:#16a34a;
+  box-shadow:0 0 0 3px rgba(22,163,74,.18);
+  flex-shrink:0;
+}
+.contact-bar-sub{
+  margin:3px 0 0;
+  font-size:13px;
+  color:var(--soft);
+  line-height:1.4;
+}
+.contact-bar-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  flex-shrink:0;
+}
+.btn-quick{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 14px;
+  border-radius:11px;
+  font:700 13.5px/1.1 inherit;
+  text-decoration:none;
+  transition:filter .15s,transform .05s;
+}
+.btn-quick:hover{filter:brightness(.94)}
+.btn-quick:active{transform:translateY(1px)}
+.btn-quick svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
+.btn-quick-wa{background:#16a34a;color:#ffffff}
+.btn-quick-msg{background:#0084ff;color:#ffffff}
+
 /* Honeypot (hidden from humans) */
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
@@ -713,6 +773,29 @@ footer.site-foot{
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Quick direct contact bar (trust & immediate confirmation) -->
+  <section class="contact-bar no-print" id="quickContactBar" hidden>
+    <div class="contact-bar-text">
+      <div class="contact-bar-title">
+        <span class="live-dot" aria-hidden="true"></span>
+        Comanda ajunge direct la mine — ai întrebări înainte să completezi?
+      </div>
+      <p class="contact-bar-sub">
+        După ce trimiți formularul de mai jos, îți confirm rapid și ne apucăm de versuri cât mai curând. Dacă preferi să discutăm 1 minut înainte, scrie-mi direct:
+      </p>
+    </div>
+    <div class="contact-bar-actions">
+      <a id="quickWaBtn" class="btn-quick btn-quick-wa" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.07.13.07.72-.17 1.4z"/></svg>
+        WhatsApp
+      </a>
+      <a id="quickMsgBtn" class="btn-quick btn-quick-msg" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.5 3.72 7.2V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.14 10-9.27C22 6.14 17.52 2 12 2zm1 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72L13 14.46z"/></svg>
+        Messenger
+      </a>
     </div>
   </section>
 
@@ -1003,8 +1086,11 @@ const WIZARD_CONFIG = {
   endpointUrl: "https://script.google.com/macros/s/AKfycbxwXwxSMfjbN_m1Bf22nbW6nlHz7LQTkXmULv4ofNapZNR2M30WGG79a44dsAC5I7Bi/exec",
 
   // Opțional: numărul tău WhatsApp internațional fără "+" (ex. "40722123456")
-  // Dacă e completat, pe ecranul final apare butonul „Trimite-mi un semn și pe WhatsApp”
+  // Apare atât în bara de contact rapid de pe prima pagină, cât și pe ecranul final
   whatsappPhone: "40744448959",
+
+  // Opțional: linkul direct Messenger al paginii tale (ex. "https://m.me/planificari.rapide")
+  messengerUrl: "https://m.me/planificari.rapide",
 
   // Numele sursei trimis către Google Sheet & AgenticSuno
   sourceLabel: "github_pages_wizard"
@@ -1907,6 +1993,27 @@ document.getElementById("wizardForm").addEventListener("submit", submitOrder);
 if (!WIZARD_CONFIG.endpointUrl) {
   document.getElementById("configBanner").hidden = false;
 }
+(function initQuickContactBar() {
+  const bar = document.getElementById("quickContactBar");
+  const wa = document.getElementById("quickWaBtn");
+  const msg = document.getElementById("quickMsgBtn");
+  let anyVisible = false;
+
+  if (WIZARD_CONFIG.whatsappPhone) {
+    const prefill = encodeURIComponent(
+      "Bună! Sunt pe pagina de comandă pentru melodii personalizate și aș avea o întrebare rapidă:"
+    );
+    wa.href = `https://wa.me/${WIZARD_CONFIG.whatsappPhone}?text=${prefill}`;
+    wa.hidden = false;
+    anyVisible = true;
+  }
+  if (WIZARD_CONFIG.messengerUrl) {
+    msg.href = WIZARD_CONFIG.messengerUrl;
+    msg.hidden = false;
+    anyVisible = true;
+  }
+  if (anyVisible) bar.hidden = false;
+})();
 goToStep(state.step || 1);
 </script>
 </body>

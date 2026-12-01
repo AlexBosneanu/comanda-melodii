@@ -1735,9 +1735,9 @@ function goToStep(targetStep) {
   document.getElementById("submitBtn").style.display = clamped === 4 ? "inline-flex" : "none";
 
   if (clamped === 1) renderStep1();
-  if (clamped === 2) renderStep2();
-  if (clamped === 3) renderStep3TrackArea();
-  if (clamped === 4) renderStep4();
+  if (clamped === 2) { renderStep2(); trackEvent("step_2", `${state.product_profile_slug} (${state.track_count})`, true); }
+  if (clamped === 3) { renderStep3TrackArea(); trackEvent("step_3", getEffectiveOccasion(), true); }
+  if (clamped === 4) { renderStep4(); trackEvent("step_4", "", true); }
   showError("");
   window.scrollTo({ top: Math.max(0, document.getElementById("stepperCard").offsetTop - 12), behavior: "smooth" });
 }
@@ -1874,12 +1874,98 @@ async function submitOrder(e) {
     document.getElementById("stepperCard").style.display = "none";
     document.getElementById("successPanel").classList.add("show");
     localStorage.removeItem(STORAGE_KEY);
+    trackEvent("order_submit", `${payload.product_profile_slug} · ${payload.track_count} melodii`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (err) {
     showError(err instanceof Error ? err.message : "Nu am putut trimite cererea. Verifică conexiunea și încearcă din nou.");
   } finally {
     btn.disabled = false;
     btn.textContent = "✓ Trimite cererea";
+  }
+}
+
+/* ============================================================================
+   COOKIE-FREE ANALYTICS (Google Sheet privat — foaia "Trafic" + "Statistici")
+   ============================================================================ */
+const _sentOnceEvents = new Set();
+
+function getVisitId() {
+  const key = "agenticsuno_visit_id";
+  try {
+    let id = sessionStorage.getItem(key);
+    if (!id) {
+      id = "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      sessionStorage.setItem(key, id);
+    }
+    return id;
+  } catch {
+    return "v_" + Math.random().toString(36).slice(2, 10);
+  }
+}
+
+function detectTrafficSource() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const utm = (params.get("utm_source") || params.get("ref") || "").toLowerCase().trim();
+    const refRaw = document.referrer || "";
+    let refHost = "";
+    if (refRaw) {
+      try { refHost = new URL(refRaw).hostname.replace(/^www\./, "").toLowerCase(); } catch { refHost = ""; }
+    }
+    const probe = utm || refHost;
+    let source = "direct";
+    if (probe.includes("youtu")) source = "youtube";
+    else if (probe.includes("facebook") || probe.includes("fb.") || probe === "fb" || probe.includes("messenger") || probe.includes("m.me")) source = "facebook";
+    else if (probe.includes("instagram") || probe === "ig") source = "instagram";
+    else if (probe.includes("tiktok")) source = "tiktok";
+    else if (probe.includes("whatsapp") || probe.includes("wa.me")) source = "whatsapp";
+    else if (refHost.includes("alexbosneanu.github.io")) source = "resurse_github";
+    else if (probe.includes("google")) source = "google";
+    else if (probe) source = "other";
+    return { source, referrer_host: refHost };
+  } catch {
+    return { source: "direct", referrer_host: "" };
+  }
+}
+
+function trackEvent(eventName, detail = "", oncePerVisit = false) {
+  const endpoint = (WIZARD_CONFIG.endpointUrl || "").trim();
+  if (!endpoint) return;
+  // Nu polua statisticile live când testezi pe localhost / 127.0.0.1
+  if (location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.protocol === "file:") return;
+  if (oncePerVisit && _sentOnceEvents.has(eventName)) return;
+  if (oncePerVisit) _sentOnceEvents.add(eventName);
+
+  const { source, referrer_host } = detectTrafficSource();
+  const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") || window.innerWidth <= 768;
+  const body = JSON.stringify({
+    type: "analytics_event",
+    visit_id: getVisitId(),
+    event: eventName,
+    detail: String(detail || "").slice(0, 120),
+    source,
+    referrer_host,
+    device: isMobile ? "mobile" : "desktop"
+  });
+
+  try {
+    if (navigator.sendBeacon) {
+      const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+      if (navigator.sendBeacon(endpoint, blob)) return;
+    }
+  } catch {
+    // fallback below
+  }
+  try {
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body,
+      keepalive: true,
+      mode: "no-cors"
+    }).catch(() => {});
+  } catch {
+    // never block UX
   }
 }
 
@@ -1901,6 +1987,7 @@ document.getElementById("demoToggle").addEventListener("click", () => {
   grid.hidden = isOpen;
   document.getElementById("demoToggle").setAttribute("aria-expanded", String(!isOpen));
   document.getElementById("demoArrow").textContent = isOpen ? "▼" : "▲";
+  if (!isOpen) trackEvent("demo_open", "", true);
 });
 
 document.querySelectorAll("[data-yt]").forEach(btn => {
@@ -1908,6 +1995,7 @@ document.querySelectorAll("[data-yt]").forEach(btn => {
     const id = btn.dataset.yt;
     const slot = document.getElementById(btn.dataset.slot);
     slot.innerHTML = `<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1" title="Demo melodie personalizată" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    trackEvent("demo_play", id);
   });
 });
 
@@ -2005,16 +2093,22 @@ if (!WIZARD_CONFIG.endpointUrl) {
     );
     wa.href = `https://wa.me/${WIZARD_CONFIG.whatsappPhone}?text=${prefill}`;
     wa.hidden = false;
+    wa.addEventListener("click", () => trackEvent("click_whatsapp", "top_bar"));
     anyVisible = true;
   }
   if (WIZARD_CONFIG.messengerUrl) {
     msg.href = WIZARD_CONFIG.messengerUrl;
     msg.hidden = false;
+    msg.addEventListener("click", () => trackEvent("click_messenger", "top_bar"));
     anyVisible = true;
   }
   if (anyVisible) bar.hidden = false;
 })();
+document.getElementById("whatsappShortcutBtn").addEventListener("click", () => {
+  trackEvent("click_whatsapp", "success_screen");
+});
 goToStep(state.step || 1);
+trackEvent("page_view", "", true);
 </script>
 </body>
 </html>
